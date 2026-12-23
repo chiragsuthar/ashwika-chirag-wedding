@@ -24,7 +24,7 @@ export const T = {
   bride: ["આશ્વિકા", "आश्विका", "Ashwika"],
   groom: ["ચિરાગ", "चिराग", "Chirag"],
   brideFull: ["ચિ. આશ્વિકા", "चि. आश्विका", "Ashwika"],
-  groomFull: ["ચિ. ચિરાગકુમાર", "चि. चिरागकुमार", "Chiragkumar"],
+  groomFull: ["ચિ. ચિરાગ", "चि. चिराग", "Chirag"],
   welcome: ["", "स्वागत है", "Welcome"],
   gateSub: ["આપને સહપરિવાર ભાવભર્યું આમંત્રણ", "आपको सपरिवार भावभरा आमंत्रण", "You and your family are warmly invited"],
   gateOpen: ["આમંત્રણ ખોલો", "निमंत्रण खोलें", "Open the invitation"],
