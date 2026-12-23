@@ -88,31 +88,10 @@ export const T = {
   lawnName: ["નવરંગ પાર્ટી લોન", "नवरंग पार्टी लॉन", "Navrang Party Lawn"],
   lawnAddr: ["સુપરસિટી રોડ, ભાડજ, અમદાવાદ", "सुपरसिटी रोड, भाडज, अहमदाबाद", "Supercity Road, Bhadaj, Ahmedabad"],
   openMaps: ["નકશામાં જુઓ", "नक्शे में देखें", "Open in Google Maps"],
-  hostTitle: ["નિમંત્રક", "निमंत्रक", "Your hosts"],
-  host1: ["શ્રી હસમુખભાઈ જયંતિભાઈ દરજી", "श्री हसमुखभाई जयंतिभाई दरजी", "Shri Hasmukhbhai Jayantibhai Darji"],
-  host2: ["અ.સૌ. નીતાબેન હસમુખભાઈ દરજી", "अ.सौ. नीताबेन हसमुखभाई दरजी", "Smt. Nitaben Hasmukhbhai Darji"],
-  firmTitle: ["ફર્મ", "फर्म", "Family firms"],
-  mobile: ["મો.", "मो.", "Mobile"],
   tabDays: ["{n} દિવસ બાકી · આશ્વિકા ♥ ચિરાગ", "{n} दिन बाकी · आश्विका ♥ चिराग", "{n} days to go · Ashwika ♥ Chirag"],
   musicOn: ["સંગીત બંધ કરો", "संगीत बंद करें", "Turn music off"],
   musicOff: ["સંગીત ચાલુ કરો", "संगीत चालू करें", "Turn music on"],
 } as const satisfies Record<string, Tri>;
-
-export const FIRMS: { name: Tri; addr: Tri; phones: { who: Tri; no: string }[] }[] = [
-  {
-    name: ["જામશો ટેલરીંગ", "जामशो टेलरिंग", "Jamsho Tailoring"],
-    addr: ["ઉમિયા હોલની બાજુમાં, ઘાટલોડીયા, અમદાવાદ", "उमिया हॉल के पास, घाटलोडिया, अहमदाबाद", "Beside Umiya Hall, Ghatlodiya, Ahmedabad"],
-    phones: [{ who: ["હસમુખભાઈ", "हसमुखभाई", "Hasmukhbhai"], no: "84859 81244" }],
-  },
-  {
-    name: ["ઓમેક્સ ટેલર્સ", "ओमेक्स टेलर्स", "Omex Tailors"],
-    addr: ["ગાયત્રી મંદિરની બાજુમાં, પામોલ (પરામાં)", "गायत्री मंदिर के पास, पामोल (परा में)", "Beside Gayatri Mandir, Pamol (Para)"],
-    phones: [
-      { who: ["વિનોદભાઈ", "विनोदभाई", "Vinodbhai"], no: "98252 66967" },
-      { who: ["મનહરભાઈ", "मनहरभाई", "Manharbhai"], no: "99246 69586" },
-    ],
-  },
-];
 
 export const MANTRAS: Tri[] = [
   ["શ્રી લિંબજા માતાય નમઃ", "श्री लिंबजा माताय नमः", "Shri Limbaja Mataye Namah"],

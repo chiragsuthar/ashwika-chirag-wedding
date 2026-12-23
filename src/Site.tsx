@@ -2,7 +2,7 @@ import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
 import QRCode from "qrcode";
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type MouseEvent, type ReactNode } from "react";
 import {
-  DAYS, EVENTS, FIRMS, LANGS, LAWN_MAPS_URL, MANTRAS, WADI_MAPS_URL, WEDDING_UTC,
+  DAYS, EVENTS, LANGS, LAWN_MAPS_URL, MANTRAS, WADI_MAPS_URL, WEDDING_UTC,
   evStart, fmtEvent, gcalUrl,
 } from "./data";
 import { Bouquet, Drapes, Icon, ICONS, Monogram, PaperLeaves, Plaque, Vines } from "./decor";
@@ -406,27 +406,8 @@ function Venue() {
 
 /* ---------------- footer & music ---------------- */
 function Footer() {
-  const { t, p, d } = useI18n();
   return (
-    <footer className="gutter relative pt-10 pb-16 text-center">
-      <Divider />
-      <p className="kicker">{t("hostTitle")}</p>
-      <p className="font-display mt-3 text-xl font-medium text-ink">{t("host1")}</p>
-      <p className="font-display text-xl font-medium text-ink">{t("host2")}</p>
-      <p className="kicker mt-10">{t("firmTitle")}</p>
-      <div className="mx-auto mt-4 grid max-w-2xl gap-8 px-2 sm:grid-cols-2">
-        {FIRMS.map((f) => (
-          <div key={f.name[2]}>
-            <p className="font-display text-lg font-medium text-ink">{p(f.name)}</p>
-            <p className="mx-auto mt-1 max-w-xs text-sm text-muted">{p(f.addr)}</p>
-            {f.phones.map((ph) => (
-              <a key={ph.no} href={`tel:+91${ph.no.replace(/\s/g, "")}`} className="mx-auto mt-3 flex w-fit items-center gap-2 rounded-full border border-line bg-[#fffdf8]/70 px-4 py-1.5 text-sm text-ink no-underline transition hover:border-green">
-                <span className="text-muted">{t("mobile")}</span><b className="font-medium">{p(ph.who)}</b><span className="whitespace-nowrap text-green">{d(ph.no)}</span>
-              </a>
-            ))}
-          </div>
-        ))}
-      </div>
+    <footer className="gutter relative pt-4 pb-16 text-center">
       <Divider />
       <Monogram className="h-36 w-36 text-ink" />
       <p className="font-script mt-2 text-4xl text-ink">Ashwika &amp; Chirag</p>
