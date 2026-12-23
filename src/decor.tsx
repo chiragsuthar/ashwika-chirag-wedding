@@ -18,7 +18,7 @@ function Stem({ x, y, angle, n, step, size }: { x: number; y: number; angle: num
 }
 export function PaperLeaves({ flip = false }: { flip?: boolean }) {
   return (
-    <svg viewBox="0 0 600 900" preserveAspectRatio="xMinYMax slice" aria-hidden className={`absolute inset-0 h-full w-full ${flip ? "-scale-x-100 max-sm:translate-x-20" : "max-sm:-translate-x-20"}`}
+    <svg viewBox="0 0 600 900" preserveAspectRatio="xMinYMax slice" aria-hidden className={`absolute inset-0 h-full w-full overflow-visible ${flip ? "-scale-x-100 max-sm:translate-x-20" : "max-sm:-translate-x-20"}`}
       style={{ filter: "drop-shadow(0 3px 3px rgb(50 60 38 / .38))" }}>
       <Stem x={110} y={930} angle={-58} n={8} step={74} size={1.15} />
       <Stem x={-30} y={560} angle={42} n={5} step={66} size={1} />
