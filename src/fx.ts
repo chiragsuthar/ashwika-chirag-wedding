@@ -1,14 +1,14 @@
 import confetti from "canvas-confetti";
 
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
-const PETALS = ["#f29d38", "#f5b942", "#e8577a", "#c2185b", "#fbd06b", "#ff8a3d", "#7fbf9f"];
+const PETALS = ["#e7b7b3", "#cf9793", "#f3dcd6", "#fffaf2", "#dca7a2", "#a9b592"];
 
-let marigold: confetti.Shape | undefined;
+let petal: confetti.Shape | undefined;
 let modak: confetti.Shape | undefined;
 function shapes() {
-  if (!marigold) {
+  if (!petal) {
     try {
-      marigold = confetti.shapeFromText({ text: "🌼", scalar: 2 });
+      petal = confetti.shapeFromPath({ path: "M0 9 C-1 2 6 -2 13 1 C16 8 10 15 0 9Z" });
       modak = confetti.shapeFromText({ text: "🍡", scalar: 2 });
     } catch { /* older browsers */ }
   }
@@ -21,7 +21,7 @@ export function burst(x: number, y: number, count = 50) {
   confetti({
     particleCount: count, spread: 80, startVelocity: 32, gravity: 0.7, ticks: 220, scalar: 1.1,
     origin: { x: x / innerWidth, y: y / innerHeight }, colors: PETALS,
-    shapes: marigold ? ["circle", "circle", marigold] : ["circle"], zIndex: 80,
+    shapes: petal ? ["circle", "circle", petal] : ["circle"], zIndex: 80,
   });
 }
 
@@ -34,7 +34,7 @@ export function shower(ms = 2200) {
     confetti({
       particleCount: 4, angle: 270, spread: 140, startVelocity: 8, gravity: 0.45, drift: Math.random() - 0.5,
       ticks: 380, origin: { x: Math.random(), y: -0.05 }, colors: PETALS,
-      shapes: marigold ? ["circle", marigold] : ["circle"], scalar: 1.2, zIndex: 80,
+      shapes: petal ? ["circle", petal] : ["circle"], scalar: 1.2, zIndex: 80,
     });
     if (Date.now() < end) requestAnimationFrame(frame);
   })();
