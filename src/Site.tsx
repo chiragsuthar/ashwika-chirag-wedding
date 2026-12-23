@@ -1,5 +1,6 @@
 import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
 import QRCode from "qrcode";
+import { createPortal } from "react-dom";
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type MouseEvent, type ReactNode } from "react";
 import {
   DAYS, EVENTS, LANGS, LAWN_MAPS_URL, MANTRAS, WADI_MAPS_URL, WEDDING_UTC,
@@ -150,7 +151,7 @@ function TiltPhoto() {
   return (
     <div onClick={tap} className="relative cursor-pointer">
       <div aria-hidden className="absolute -inset-2 rounded-t-full rounded-b-lg border border-line bg-paper shadow-[0_24px_50px_-26px_rgba(77,68,55,.6)]" />
-      <img src={asset("photos", "couple-marina")} alt="Ashwika and Chirag" draggable={false} decoding="async" className="relative aspect-[3/4] w-full rounded-t-full rounded-b object-cover object-[50%_30%] select-none" />
+      <img src={asset("photos", "blossom-stairs")} alt="Ashwika and Chirag" draggable={false} decoding="async" className="relative aspect-[3/4] w-full rounded-t-full rounded-b object-cover select-none" />
       <Bouquet className="pointer-events-none absolute -bottom-12 left-1/2 w-[118%] max-w-none -translate-x-1/2" />
     </div>
   );
@@ -250,10 +251,12 @@ function Invitation() {
 }
 
 /* ---------------- photo glimpse ---------------- */
+/** `name` is the close crop on the page; `name-full` is the whole photo shown when tapped. */
 const PHOTOS = [
-  { name: "couple-mirror", rot: -6, pos: "50% 30%" },
-  { name: "couple-collage", rot: 0, pos: "50% 45%" },
-  { name: "couple-painting", rot: 6, pos: "50% 35%" },
+  { name: "blossom-tree", rot: -5 },
+  { name: "blossom-lift", rot: 3 },
+  { name: "blossom-hands", rot: -3 },
+  { name: "blossom-pillars", rot: 5 },
 ];
 
 function Gallery() {
@@ -272,25 +275,25 @@ function Gallery() {
   return (
     <section className="gutter overflow-hidden py-20">
       <Title kicker={t("galleryKicker")} title={t("galleryTitle")} />
-      <div className="mx-auto flex max-w-4xl items-center justify-center">
+      <div className="mx-auto grid max-w-[420px] grid-cols-2 gap-x-3 gap-y-7 md:max-w-[840px] md:grid-cols-4 md:gap-x-5">
         {PHOTOS.map((ph, i) => (
           <motion.button key={ph.name} type="button" onClick={() => setOpen(i)} aria-label={`${t("galleryTitle")} ${i + 1}`}
             initial={{ opacity: 0, y: 40, rotate: 0 }} whileInView={{ opacity: 1, y: 0, rotate: ph.rot }} viewport={{ once: true, amount: 0.3 }}
             transition={{ delay: 0.15 * i, duration: 0.9, ease: [0.2, 0.8, 0.2, 1] }}
             whileHover={{ rotate: 0, zIndex: 20, y: -10 }} whileTap={{ scale: 0.97 }}
-            className={`relative cursor-pointer bg-[#fffdf8] p-2 pb-8 shadow-[0_24px_50px_-24px_rgba(77,68,55,.6)] sm:p-3 sm:pb-12 ${i === 1 ? "z-10 w-[40%] max-w-[300px]" : "w-[34%] max-w-[250px]"} ${i === 0 ? "-mr-6 sm:-mr-10" : i === 2 ? "-ml-6 sm:-ml-10" : ""}`}>
+            className={`relative w-full cursor-pointer bg-[#fffdf8] p-2 pb-8 shadow-[0_24px_50px_-24px_rgba(77,68,55,.6)] sm:p-3 sm:pb-12`}>
             <img src={asset("photos", ph.name)} alt="Ashwika and Chirag" loading="lazy" draggable={false}
-              className="aspect-[3/4] w-full object-cover select-none" style={{ objectPosition: ph.pos }} />
+              className="aspect-[3/4] w-full object-cover select-none" />
             <span aria-hidden className="absolute -top-3 left-1/2 h-6 w-14 -translate-x-1/2 rotate-[-4deg] bg-sage/45" />
           </motion.button>
         ))}
       </div>
       <p className="mt-8 text-center text-sm text-muted">{t("galleryHint")}</p>
-      <AnimatePresence>
+      {createPortal(<AnimatePresence>
         {open !== null && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setOpen(null)}
             className="fixed inset-0 z-[60] grid cursor-zoom-out place-items-center bg-ink/85 p-4 backdrop-blur-sm" role="dialog" aria-modal>
-            <motion.img key={open} src={asset("photos", PHOTOS[open].name)} alt="Ashwika and Chirag"
+            <motion.img key={open} src={asset("photos", `${PHOTOS[open].name}-full`)} alt="Ashwika and Chirag"
               initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.9, opacity: 0 }} transition={{ duration: 0.35 }}
               onClick={(e) => { e.stopPropagation(); setOpen((open + 1) % PHOTOS.length); }}
               className="max-h-[85vh] max-w-full cursor-pointer rounded-xl border-4 border-white object-contain shadow-2xl" />
@@ -300,7 +303,7 @@ function Gallery() {
             <button type="button" aria-label="Close" onClick={() => setOpen(null)} className="absolute top-4 right-4 grid h-10 w-10 cursor-pointer place-items-center rounded-full bg-white/15 text-2xl text-white">×</button>
           </motion.div>
         )}
-      </AnimatePresence>
+      </AnimatePresence>, document.body)}
     </section>
   );
 }
