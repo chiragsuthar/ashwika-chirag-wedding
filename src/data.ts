@@ -23,8 +23,6 @@ export const T = {
   mantra: ["॥ શ્રી ગણેશાય નમઃ ॥", "॥ श्री गणेशाय नमः ॥", "॥ Shri Ganeshaya Namah ॥"],
   bride: ["આશ્વિકા", "आश्विका", "Ashwika"],
   groom: ["ચિરાગ", "चिराग", "Chirag"],
-  brideFull: ["ચિ. આશ્વિકા", "चि. आश्विका", "Ashwika"],
-  groomFull: ["ચિ. ચિરાગ", "चि. चिराग", "Chirag"],
   welcome: ["", "स्वागत है", "Welcome"],
   gateSub: ["આપને સહપરિવાર ભાવભર્યું આમંત્રણ", "आपको सपरिवार भावभरा आमंत्रण", "You and your family are warmly invited"],
   gateOpen: ["આમંત્રણ ખોલો", "निमंत्रण खोलें", "Open the invitation"],
@@ -42,31 +40,6 @@ export const T = {
   cMins: ["મિનિટ", "मिनट", "min"],
   cSecs: ["સેકન્ડ", "सेकंड", "sec"],
   countDone: ["લગ્ન સંપન્ન! નવદંપતીને આશીર્વાદ આપો", "विवाह संपन्न! नवदंपति को आशीर्वाद दें", "They're married! Send your blessings"],
-  letterTitle: ["મંગલ પરિણય", "मंगल परिणय", "Mangal Parinay"],
-  dear: ["સ્નેહી સ્વજન શ્રી,", "स्नेही स्वजन श्री,", "Dear family and friends,"],
-  p1: [
-    "સહર્ષ જણાવવાનું કે કુળદેવી શ્રી લિંબજ માતાજી તથા ઈષ્ટદેવ ત્રિકમજી ભગવાનની અસીમ કૃપાથી",
-    "सहर्ष सूचित करते हैं कि कुलदेवी श्री लिंबज माताजी तथा इष्टदेव त्रिकमजी भगवान की असीम कृपा से",
-    "By the boundless grace of our family goddess Shri Limbaj Mataji and our Ishtadev Trikamji Bhagwan, we joyfully announce a wedding in our family.",
-  ],
-  brideFrom: ["ઉણ (હાલ-અમદાવાદ) નિવાસી", "ऊण (वर्तमान अहमदाबाद) निवासी", "From Un (now Ahmedabad),"],
-  brideParents: [
-    "અ.સૌ. નીતાબેન તથા શ્રી હસમુખભાઈ જયંતિભાઈ દરજી ની સુપુત્રી",
-    "अ.सौ. नीताबेन तथा श्री हसमुखभाई जयंतिभाई दरजी की सुपुत्री",
-    "daughter of Smt. Nitaben and Shri Hasmukhbhai Jayantibhai Darji",
-  ],
-  weds: ["ના શુભ લગ્ન", "का शुभ विवाह", "with"],
-  groomFrom: ["વઘાડા (હાલ-અમદાવાદ) નિવાસી", "वघाडा (वर्तमान अहमदाबाद) निवासी", "from Vaghada (now Ahmedabad),"],
-  groomParents: [
-    "અ.સૌ. વર્ષાબેન તથા શ્રી વિષ્ણુભાઈ લલ્લુભાઈ પાટડીયા (સુથાર) ના સુપુત્ર સાથે",
-    "अ.सौ. वर्षाबेन तथा श्री विष्णुभाई लल्लुभाई पाटडीया (सुथार) के सुपुत्र के साथ",
-    "son of Smt. Varshaben and Shri Vishnubhai Lallubhai Patadiya (Suthar).",
-  ],
-  p2: [
-    "સંવત ૨૦૮૩ પોષ વદ બીજ ને રવિવાર તા. ૨૪-૦૧-૨૦૨૭ ના રોજ નિરધારેલ છે. તો આ શુભ પ્રસંગે નવદંપતિને આશીર્વાદ આપવા આપ સર્વે પધારી અમારા મંગલ અવસરને દિપાવશો.",
-    "संवत २०८३ पौष वद दूज, रविवार, दिनांक २४-०१-२०२७ को निर्धारित हुआ है। इस शुभ प्रसंग पर नवदंपति को आशीर्वाद देने आप सभी पधारकर हमारे मंगल अवसर की शोभा बढ़ाएँ।",
-    "The wedding will take place on Sunday, 24 January 2027 (Vikram Samvat 2083, Posh Vad 2). Please join us to bless the newlyweds and brighten this joyful occasion.",
-  ],
   galleryKicker: ["અમારી ઝલક", "हमारी झलक", "A little glimpse"],
   galleryTitle: ["સાથે સાથે", "साथ साथ", "Together"],
   galleryHint: ["ફોટા પર ટૅપ કરી મોટો જુઓ", "फ़ोटो पर टैप करके बड़ा देखिए", "Tap a photo to see it larger"],
@@ -92,13 +65,6 @@ export const T = {
   musicOn: ["સંગીત બંધ કરો", "संगीत बंद करें", "Turn music off"],
   musicOff: ["સંગીત ચાલુ કરો", "संगीत चालू करें", "Turn music on"],
 } as const satisfies Record<string, Tri>;
-
-export const MANTRAS: Tri[] = [
-  ["શ્રી લિંબજા માતાય નમઃ", "श्री लिंबजा माताय नमः", "Shri Limbaja Mataye Namah"],
-  ["શ્રી બુટભવાની માતાય નમઃ", "श्री बुटभवानी माताय नमः", "Shri Butbhavani Mataye Namah"],
-  ["શ્રી મોગલ માતાય નમઃ", "श्री मोगल माताय नमः", "Shri Mogal Mataye Namah"],
-  ["શ્રી ત્રિકમજી ભગવાન નમઃ", "श्री त्रिकमजी भगवान नमः", "Shri Trikamji Bhagwan Namah"],
-];
 
 /** `dur` is minutes. `end`: "range" shows start–end, "start" only the start, "open" has no fixed end. */
 export type Ev = { day: 1 | 2; h: number; m: number; dur: number; end: "range" | "start" | "open"; t: Tri; x: Tri; more?: Tri[] };

@@ -3,7 +3,7 @@ import QRCode from "qrcode";
 import { createPortal } from "react-dom";
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type MouseEvent, type ReactNode } from "react";
 import {
-  DAYS, EVENTS, LANGS, LAWN_MAPS_URL, MANTRAS, WADI_MAPS_URL, WEDDING_UTC,
+  DAYS, EVENTS, LANGS, LAWN_MAPS_URL, WADI_MAPS_URL, WEDDING_UTC,
   evStart, fmtEvent, gcalUrl,
 } from "./data";
 import { Bouquet, Drapes, Icon, ICONS, Monogram, PaperLeaves, Plaque, Vines } from "./decor";
@@ -225,31 +225,6 @@ function Hero() {
   );
 }
 
-/* ---------------- invitation ---------------- */
-function Invitation() {
-  const { t, p, lang } = useI18n();
-  const script = useScript(), name = `${script} text-ink ${lang === "en" ? "text-[clamp(3.6rem,11vw,5.4rem)]" : "text-[clamp(2.2rem,7vw,3.4rem)]"}`;
-  return (
-    <section id="invite" className="gutter py-20">
-      <Reveal className="mx-auto max-w-2xl px-2 text-center">
-        <p className="mx-auto max-w-xl text-xs leading-relaxed text-muted">{MANTRAS.map((m) => `॥ ${p(m)} ॥`).join("  ")}</p>
-        <h2 className="font-display mt-6 text-[clamp(1.6rem,4.5vw,2.2rem)] font-medium text-ink"><span className="text-gold">卐</span> {t("letterTitle")} <span className="text-gold">卐</span></h2>
-        <Divider />
-        <p className="font-display text-lg">{t("dear")}</p>
-        <p className="mx-auto mt-4 max-w-[60ch] text-muted">{t("p1")}</p>
-        <p className="mt-5 text-muted">{t("brideFrom")}</p>
-        <p className="font-medium">{t("brideParents")}</p>
-        <p className={`${name} mt-6`}>{t("brideFull")}</p>
-        <p className="font-display my-2 text-xl text-gold italic">{t("weds")}</p>
-        <p className={`${name} mb-6`}>{t("groomFull")}</p>
-        <p className="text-muted">{t("groomFrom")}</p>
-        <p className="font-medium">{t("groomParents")}</p>
-        <p className="mx-auto mt-6 max-w-[60ch] text-muted">{t("p2")}</p>
-      </Reveal>
-    </section>
-  );
-}
-
 /* ---------------- photo glimpse ---------------- */
 /** `name` is the close crop on the page; `name-full` is the whole photo shown when tapped. */
 const PHOTOS = [
@@ -448,7 +423,6 @@ export function Site() {
         <div className="relative">
           <Vines />
           <div className="relative z-[1]">
-            <Invitation />
             <Gallery />
             <Events />
             <Venue />
