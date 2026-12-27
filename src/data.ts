@@ -61,10 +61,20 @@ export const T = {
   lawnName: ["નવરંગ પાર્ટી લોન", "नवरंग पार्टी लॉन", "Navrang Party Lawn"],
   lawnAddr: ["સુપરસિટી રોડ, ભાડજ, અમદાવાદ", "सुपरसिटी रोड, भाडज, अहमदाबाद", "Supercity Road, Bhadaj, Ahmedabad"],
   openMaps: ["નકશામાં જુઓ", "नक्शे में देखें", "Open in Google Maps"],
+  hostKicker: ["સોલંકી પરિવાર", "सोलंकी परिवार", "The Solanki family"],
+  hostTitle: ["નિમંત્રક", "निमंत्रक", "Nimantrak"],
+  call: ["ફોન કરો", "फ़ोन कीजिए", "Call"],
   tabDays: ["{n} દિવસ બાકી · આશ્વિકા ♥ ચિરાગ", "{n} दिन बाकी · आश्विका ♥ चिराग", "{n} days to go · Ashwika ♥ Chirag"],
   musicOn: ["સંગીત બંધ કરો", "संगीत बंद करें", "Turn music off"],
   musicOff: ["સંગીત ચાલુ કરો", "संगीत चालू करें", "Turn music on"],
 } as const satisfies Record<string, Tri>;
+
+/** The bride's family, who are inviting. `tel` is shown as written and dialled without spaces. */
+export const HOSTS: { name: Tri; tel?: string }[] = [
+  { name: ["હસમુખભાઈ જયંતિભાઈ સોલંકી", "हसमुखभाई जयंतिभाई सोलंकी", "Hasmukhbhai Jayantibhai Solanki"], tel: "+91 84859 81244" },
+  { name: ["નીતાબેન હસમુખભાઈ સોલંકી", "नीताबेन हसमुखभाई सोलंकी", "Nitaben Hasmukhbhai Solanki"] },
+  { name: ["પુષ્પક હસમુખભાઈ સોલંકી", "पुष्पक हसमुखभाई सोलंकी", "Pushpak Hasmukhbhai Solanki"], tel: "+1 437 838 1707" },
+];
 
 /** `dur` is minutes. `end`: "range" shows start–end, "start" only the start, "open" has no fixed end. */
 export type Ev = { day: 1 | 2; h: number; m: number; dur: number; end: "range" | "start" | "open"; t: Tri; x: Tri; more?: Tri[] };

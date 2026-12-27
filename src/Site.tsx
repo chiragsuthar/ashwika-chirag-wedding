@@ -3,7 +3,7 @@ import QRCode from "qrcode";
 import { createPortal } from "react-dom";
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type MouseEvent, type ReactNode } from "react";
 import {
-  DAYS, EVENTS, LANGS, LAWN_MAPS_URL, WADI_MAPS_URL, WEDDING_UTC,
+  DAYS, EVENTS, HOSTS, LANGS, LAWN_MAPS_URL, WADI_MAPS_URL, WEDDING_UTC,
   evStart, fmtEvent, gcalUrl,
 } from "./data";
 import { Bouquet, Drapes, Icon, ICONS, Monogram, PaperLeaves, Plaque, Vines } from "./decor";
@@ -382,6 +382,32 @@ function Venue() {
   );
 }
 
+/* ---------------- hosts ---------------- */
+function Hosts() {
+  const { t, p } = useI18n();
+  return (
+    <section id="nimantrak" className="gutter py-20">
+      <Title kicker={t("hostKicker")} title={t("hostTitle")} />
+      <Reveal>
+        <ul className="mx-auto max-w-md divide-y divide-line text-center">
+          {HOSTS.map((h) => (
+            <li key={h.name[2]} className="py-6">
+              <p className="font-display text-xl font-medium text-ink sm:text-2xl">{p(h.name)}</p>
+              {h.tel && (
+                <a href={`tel:${h.tel.replace(/ /g, "")}`} aria-label={`${t("call")}: ${p(h.name)}, ${h.tel}`}
+                  className="mt-3 inline-flex items-center gap-2 rounded-full border border-line bg-[#fffdf8]/80 px-5 py-2.5 text-green tabular-nums no-underline transition hover:border-green">
+                  <svg aria-hidden viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.400 11.400 0 0 0 3.600.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.500a1 1 0 0 1 1 1 11.400 11.400 0 0 0 .6 3.600 1 1 0 0 1-.25 1z" /></svg>
+                  {h.tel}
+                </a>
+              )}
+            </li>
+          ))}
+        </ul>
+      </Reveal>
+    </section>
+  );
+}
+
 /* ---------------- footer & music ---------------- */
 function Footer() {
   return (
@@ -426,6 +452,7 @@ export function Site() {
             <Gallery />
             <Events />
             <Venue />
+            <Hosts />
             <Footer />
           </div>
         </div>
