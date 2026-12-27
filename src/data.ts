@@ -71,9 +71,9 @@ export const T = {
 
 /** The bride's family, who are inviting. `tel` is shown as written and dialled without spaces. */
 export const HOSTS: { name: Tri; tel?: string }[] = [
-  { name: ["હસમુખભાઈ જયંતિભાઈ સોલંકી", "हसमुखभाई जयंतिभाई सोलंकी", "Hasmukhbhai Jayantibhai Solanki"], tel: "+91 84859 81244" },
-  { name: ["નીતાબેન હસમુખભાઈ સોલંકી", "नीताबेन हसमुखभाई सोलंकी", "Nitaben Hasmukhbhai Solanki"] },
-  { name: ["પુષ્પક હસમુખભાઈ સોલંકી", "पुष्पक हसमुखभाई सोलंकी", "Pushpak Hasmukhbhai Solanki"], tel: "+1 437 838 1707" },
+  { name: ["શ્રી હસમુખભાઈ જયંતિભાઈ સોલંકી", "श्री हसमुखभाई जयंतिभाई सोलंकी", "Mr. Hasmukhbhai Jayantibhai Solanki"], tel: "+91 84859 81244" },
+  { name: ["અ.સૌ. નીતાબેન હસમુખભાઈ સોલંકી", "अ.सौ. नीताबेन हसमुखभाई सोलंकी", "Mrs. Nitaben Hasmukhbhai Solanki"] },
+  { name: ["શ્રી પુષ્પક હસમુખભાઈ સોલંકી", "श्री पुष्पक हसमुखभाई सोलंकी", "Mr. Pushpak Hasmukhbhai Solanki"], tel: "+1 437 838 1707" },
 ];
 
 /** `dur` is minutes. `end`: "range" shows start–end, "start" only the start, "open" has no fixed end. */
