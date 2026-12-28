@@ -73,7 +73,7 @@ export const T = {
 export const HOSTS: { name: Tri; tel?: string }[] = [
   { name: ["શ્રી હસમુખભાઈ જયંતિભાઈ સોલંકી", "श्री हसमुखभाई जयंतिभाई सोलंकी", "Mr. Hasmukhbhai Jayantibhai Solanki"], tel: "+91 84859 81244" },
   { name: ["અ.સૌ. નીતાબેન હસમુખભાઈ સોલંકી", "अ.सौ. नीताबेन हसमुखभाई सोलंकी", "Mrs. Nitaben Hasmukhbhai Solanki"] },
-  { name: ["શ્રી પુષ્પક હસમુખભાઈ સોલંકી", "श्री पुष्पक हसमुखभाई सोलंकी", "Mr. Pushpak Hasmukhbhai Solanki"], tel: "+1 437 838 1707" },
+  { name: ["શ્રી પુષ્પક હસમુખભાઈ સોલંકી", "श्री पुष्पक हसमुखभाई सोलंकी", "Mr. Pushpak Hasmukhbhai Solanki"], tel: "+91 94088 75809" },
 ];
 
 /** `dur` is minutes. `end`: "range" shows start–end, "start" only the start, "open" has no fixed end. */
